@@ -158,6 +158,28 @@ echo "ArgoCD deployed on AKS"
 
 
 # -------------------------------------------------------------------------------------------
+# 9. APPLY HELLO-WORLD APPLICATION MANIFESTS ON EKS
+# -------------------------------------------------------------------------------------------
+echo "=== Applying hello-world Application to EKS ==="
+
+# Configure kubectl for EKS
+aws eks update-kubeconfig --region "$EKS_REGION" --name "$EKS_CLUSTER_NAME" > /dev/null 2>&1
+kubectl apply -f 4-of-5_hello-world-gitops/aws/argocd-app.yaml
+echo "Hello-world Application applied to EKS"
+
+
+# -------------------------------------------------------------------------------------------
+# 10. APPLY HELLO-WORLD APPLICATION MANIFESTS ON AKS
+# -------------------------------------------------------------------------------------------
+echo "=== Applying hello-world Application to AKS ==="
+
+# Configure kubectl for AKS
+az aks get-credentials --resource-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER_NAME" --overwrite-existing > /dev/null 2>&1
+kubectl apply -f 4-of-5_hello-world-gitops/azure/argocd-app.yaml
+echo "Hello-world Application applied to AKS"
+
+
+# -------------------------------------------------------------------------------------------
 # 9. WRITE SUMMARY FILE
 # -------------------------------------------------------------------------------------------
 cat > environment_outputs.txt <<EOF
@@ -166,19 +188,22 @@ cat > environment_outputs.txt <<EOF
             INFRASTRUCTURE DEPLOYMENT SUMMARY
 ============================================================
 [EKS]
-    Cluster Name    : $EKS_CLUSTER_NAME
-    Region          : $EKS_REGION
+    Cluster Name        : $EKS_CLUSTER_NAME
+    Region              : $EKS_REGION
+    ArgoCD Application  : hello-world-aws
 
 [AKS]
-    Cluster Name    : $AKS_CLUSTER_NAME
-    Resource Group  : $AKS_RESOURCE_GROUP
+    Cluster Name        : $AKS_CLUSTER_NAME
+    Resource Group      : $AKS_RESOURCE_GROUP
+    ArgoCD Application  : hello-world-azure
 
 [Bootstrap]
-    AWS S3 Bucket   : $BUCKET_NAME (region: $BUCKET_REGION)
-    Azure Storage   : $STORAGE_ACCOUNT (RG: $RESOURCE_GROUP)
-    Azure Container : $CONTAINER_NAME
+    AWS S3 Bucket       : $BUCKET_NAME (region: $BUCKET_REGION)
+    Azure Storage       : $STORAGE_ACCOUNT (RG: $RESOURCE_GROUP)
+    Azure Container     : $CONTAINER_NAME
 =============================================================
 EOF
 
 echo "All deployments complete! ArgoCD is installed on both clusters."
+echo "The hello-world workloads will now be synchronised via GitOps."
 echo "Summary written to environment_outputs.txt"
