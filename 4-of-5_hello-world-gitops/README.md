@@ -1,15 +1,15 @@
-# multi-cloud-gitops-platform/hello-world-gitops/README.md
+# The_Multi-Cloud_GitOps_Platform/4-of-5_hello-world-gitops/README.md
 
 # Hello World - GitOps Configuration
 
-This repository contains the Kubernetes manifests and ArgoCD `Application` definitions for deploying the [hello-world-app](https://github.com/kenkaserebe/hello-world-app) to both AWS and Azure Kubernetes clusters.
+This repository contains the Kubernetes manifests and ArgoCD `Application` definitions for deploying the `hello-world-app` to both AWS and Azure Kubernetes clusters.
 
 ArgoCD continuously monitors this repository. When the image tag in a `deployment.yaml` is updated (e.g., by the CI pipeline), ArgoCD automatically synchronises the change to the target cluster.
 
 
 ## Repository Structure
 
-hello-world-gitops/
+4-of-5_hello-world-gitops/
 |---aws/                        # AWS EKS deployment
 |   |---argocd-app.yaml         # ArgoCD Application definition for AWS
 |   |---deployment.yaml         # Kubernetes Deployment (image tag updated by CI)
@@ -47,7 +47,7 @@ Creates a `LoadBalancer` Service, making the application accessible from outside
 
 ### Prerequisites
 
-- ArgoCD installed on both AWS EKS and Azure AKS clusters (see `argocd/aws` and `argocd/azure` Terraform modules).
+- ArgoCD installed on both AWS EKS and Azure AKS clusters (see `3-of-5_argocd/aws` and `3-of-5_argocd/azure` Terraform modules).
 - This GitOps repository must be accessible by ArgoCD (public or private with authentication).
 
 
@@ -78,21 +78,6 @@ The CI pipeline in the hello-world-app repository:
     - Commits and pushes the change to this repository.
 
 Because ArgoCD watches this repo (with automated sync), it will immediately deploy the new image tag to both clusters.
-
-
-### 3. Manual Image Update
-
-If you want to manually roll back or update the image, edit the `deployment.yaml` file and commit the change:
-
-bash
-git clone https://github.com/kenkaserebe/hello-world-gitops.git
-cd hello-world-gitops
-# Edit aws/deployment.yaml and/or azure/deployment.yaml
-git add .
-git commit -m "Update image tag to <new-tag>"
-git push
-
-ArgoCD will sync the change within a few seconds (depending on the sync interval).
 
 
 ## Accessing the Application
@@ -141,8 +126,3 @@ This repository is designed to work with the GitHub Actions workflow defined in 
 - Commits and pushes the changes.
 
 Ensure the `GITOPS_REPO_PAT` has `write` permissions to this repository.
-
-
-## License
-
-[Specify your license, e.g., MIT]

@@ -37,18 +37,11 @@ These permissions are typically granted by roles like `AmazonEKSClusterPolicy` a
 
 ## Usage
 
-### 1. Clone the repository
-
-bash
-git clone https://github.com/kenkaserebe/bootstrap.git
-cd bootstrap/argocd/aws
-
-
-### 2. Configure the remote backend (optional but recommended)
+### 1. Configure the remote backend (optional but recommended)
 
 The backend.tf file already configures an S3 backend with a hardcoded bucket name:
 
-hcl
+`hcl
 terraform {
     backend "s3" {
         bucket          = "ken-aws-multi-cloud-tfstate-unique-bucket"
@@ -57,7 +50,7 @@ terraform {
         encrypt         = true
         use_lockfile    = true
     }
-}
+}`
 
 Before using this configuration, ensure that:
 - The S3 bucket ken-aws-multi-cloud-tfstate-unique-bucket exists in eu-west-2.
@@ -67,27 +60,27 @@ If you need to use a different bucket, you can:
 - Edit backend.tf directly, or
 - Use -backend-config during terraform init:
 
-bash
+`bash
 terraform init -backend-config="bucket=your-unique-bucket-name" \
-               -backend-config="region=your-region"
+               -backend-config="region=your-region"`
 
 Important: The bucket should have been created by the bootstrap/aws module. It must have versioning and encryption enabled.
 
 
-### 3. Configure variables
+### 2. Configure variables
 
 Create a terraform.tfvars file:
 
-hcl
-cluster_name = "my-eks-cluster"
+`hcl
+cluster_name = "my-eks-cluster"`
 
 
-### 4. Initialize and apply
+### 3. Initialize and apply
 
-bash
+`bash
 terraform init
 terraform plan
-terraform apply
+terraform apply`
 
 
 ### 5. Access ArgoCD
@@ -98,8 +91,8 @@ After apply finishes, Terraform outputs:
 
 Run the command to get the URL:
 
-bash
-kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'
+`bash
+kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'`
 
 
 Then open http://<hostname> in your browser. Log in with:
@@ -133,7 +126,7 @@ The configuration sets server.insecure: true. This enables plain HTTP access. Fo
 
 If the null_resource fails to retrieve the password (e.g., due to timing or network issues), use the manual commands shown in the comments:
 
-bash
+`bash
 # 1. Update kubeconfig for your EKS cluster
 aws eks update-kubeconfig --region eu-west-2 --name my-eks-cluster
 
@@ -146,7 +139,7 @@ kubectl get secret -n argocd argocd-initial-admin-secret -o jsonpath="{.data.pas
 # 4. Generate a new password
 # If you need to reset the admin password, go to https://www.browserling.com/tools/bcrypt and
 # generate a new hash. Then, in the terminal connected to the cluster's kubectl, do:
-kubectl -n argocd patch secret argocd-secret -p '{"stringData": { "admin.password": "<generated-hash>", "admin.passwordMtime": "'$(date +%FT%T%Z)'"}}'
+kubectl -n argocd patch secret argocd-secret -p '{"stringData": { "admin.password": "<generated-hash>", "admin.passwordMtime": "'$(date +%FT%T%Z)'"}}'`
 
 
 ##### Remote State Dependencies
@@ -158,12 +151,7 @@ The S3 backend bucket must exist before running terraform init. Use the bootstra
 
 To remove ArgoCD from the EKS cluster:
 
-bash
-terraform destroy
+`bash
+terraform destroy`
 
 This will delete the Helm release and the argocd namespace (including all resources created by the chart). The local argocd-password.txt file and the remote Terraform state in S3 will remain - delete them manually if desired.
-
-
-##### License
-
-[Specify your license, e.g., MIT]

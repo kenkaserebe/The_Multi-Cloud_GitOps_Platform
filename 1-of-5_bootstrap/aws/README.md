@@ -9,9 +9,9 @@ When managing infrastructure with Terraform, a remote backend (like S3) is recom
 ## Features
 
 - Creates an S3 bucket with a globally unique name (provided by you)
-- Enables ```bucket versioning``` - recover from accidental deletions or corruption
-- Enforces ```server-side encryption``` (AES-256) - protects sensitive data
-- Blocks ```all public access``` - ensures bucket is private
+- Enables `bucket versioning` - recover from accidental deletions or corruption
+- Enforces `server-side encryption` (AES-256) - protects sensitive data
+- Blocks `all public access` - ensures bucket is private
 - Uses local Terraform state for the bootstrap itself (no backend configuration)
 
 ## Prerequisites
@@ -27,35 +27,35 @@ When managing infrastructure with Terraform, a remote backend (like S3) is recom
 
 Create a terraform.tfvars file (or use environment variables) with the required inputs:
 
-```hcl
+`hcl
 region      = "us-east-1"
 
 bucket_name = "your-unique-state-bucket-name"
-```
+`
 Important: The bucket_name must be globally unique across all of AWS
 
 
 ### 2. Initialize and apply
 
-```bash
+`bash
 terraform init
 
 terraform plan      # review what will be created
 
 terraform apply     # create the bucket
-```
+`
 
 ### 3. Outputs
 
 After apply, Terraform will output:
-```
+`
 bucket_name - name of the created bucket
 
 bucket_arn - <ARN-of-the-bucket>
-```
+`
 Use these values when configuring your other Terraform projects' backend:
 
-```hcl
+`hcl
 terraform {
 
     backend "s3" {
@@ -66,33 +66,33 @@ terraform {
         use_lockfile    = true         # Enables s3 native locking (Terraform 1.11+)
     }
 }
-```
+`
 
 #### Variables
-```
+`
 Name            Description                                     Type        Required 
 
 region          AWS region where the bucket will be created     string      yes      
                     
 bucket_name     Globally unique S3 bucket name                  string      yes      
-```
+`
 
 #### Outputs
-```
+`
 Name                        Description
 
 bucket_name                 Name of the created S3 bucket
 
 bucket_arn                  ARN of the created S3 bucket
-```
+`
 
 ### Cleanup
 
 If you no longer need the bucket (e.g. during development/testing), you can destroy it:
 
-```bash
+`bash
 terraform destroy
-```
+`
 
 Note: force_destroy = true is set on the bucket, so it will delete even if it contains objects. For production, you should remove this flag and manage deletion carefully.
 

@@ -34,28 +34,22 @@ These permissions are typically granted by roles like `Azure Kubernetes Service 
 
 ## Usage
 
-### 1. Clone the repository
-
-bash
-git clone https://github.com/kenkaserebe/bootstrap.git
-cd bootstrap/argocd/azure
-
-### 2. Configure variables
+### 1. Configure variables
 
 Create a terraform.tfvars file:
 
-hcl
+`hcl
 cluster_name            = "my-aks-cluster"
-resource_group_name     = "my-aks-resource-group"
+resource_group_name     = "my-aks-resource-group"`
 
-### 3. Initialize and apply
+### 2. Initialize and apply
 
-bash
+`bash
 terraform init
 terraform plan
-terraform apply
+terraform apply`
 
-### 4. Access ArgoCD
+### 3. Access ArgoCD
 
 After apply finishes, Terraform outputs:
 
@@ -64,8 +58,8 @@ argoce_initial_secret - the initial admin password (also saved to argocd-passwor
 
 Run the command to get the URL:
 
-bash
-kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'
+`bash
+kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'`
 
 Then open http://<hostname> in your browser. Log in with:
 
@@ -92,15 +86,15 @@ argocd_initial_secret      The initial admin password (saved locally to
 ###### Security Warning
 
 The configuration sets server.insecure: true. This enables plain HTTP access. For production, you should:
-    - Remove server.insecure: true and configure TLS (e.g., using cert-manager + Let's Encrypt)
-    - Or use an Ingress controller with HTTPS termination
+- Remove server.insecure: true and configure TLS (e.g., using cert-manager + Let's Encrypt)
+- Or use an Ingress controller with HTTPS termination
 
 
 ###### Password Retrieval Fallback
 
 If the null_resource fails to retrieve the password (e.g., due to timing or network issues), use the manual commands shown in the comments:
 
-bash
+`bash
 # 1. Update kubeconfig for your AKS cluster
 az aks update-kubeconfig --name my-aks-cluster --resource-group my-aks-resource-group
 
@@ -113,7 +107,7 @@ kubectl get secret -n argocd argocd-initial-admin-secret -o jsonpath="{.data.pas
 # 4. Generate a new password
 # If you need to reset the admin password, go to https://www.browserling.com/tools/bcrypt and
 # generate a new hash. Then, in the terminal connected to the cluster's kubectl, do:
-kubectl -n argocd patch secret argocd-secret -p '{"stringData": { "admin.password": "<generated-hash>", "admin.passwordMtime": "'$(date +%FT%T%Z)'"}}'
+kubectl -n argocd patch secret argocd-secret -p '{"stringData": { "admin.password": "<generated-hash>", "admin.passwordMtime": "'$(date +%FT%T%Z)'"}}'`
 
 
 ###### Provider Configuration
@@ -130,13 +124,8 @@ Make sure your Azure CLI is logged in (az login) before running Terraform, as th
 
 To remove ArgoCD from the AKS cluster:
 
-bash
-terraform destroy
+`bash
+terraform destroy`
 
 
 This will delete the Helm release and the argocd namespace (including all resources created by the chart). The local argocd-password.txt file will remain - delete it manually if desired.
-
-
-##### License
-
-[Specify your license, e.g., MIT]
