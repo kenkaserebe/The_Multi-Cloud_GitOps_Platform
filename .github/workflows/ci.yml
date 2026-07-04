@@ -1,5 +1,8 @@
 # multi-cloud-gitops-platform/hello-world-app/.github/workflows/ci.yml
 
+## THIS .GITHUB FOLDER SHOULD BE IN A SEPERATE REPOSITORY WITH THE DOCKER_IMAGE FOLDER
+## SO THAT AN UPDATE ON THE OTHER FOLDERS (1-4) DOESN'T RUN THE CI (GITHUB ACTIONS)
+
 name: Build and Deploy
 
 on:

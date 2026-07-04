@@ -50,3 +50,8 @@ environment_outputs.txt
 
 # kubectl commands
 kubectl_file.txt
+
+# General files
+to_deep
+gpt.md
+deep.md
