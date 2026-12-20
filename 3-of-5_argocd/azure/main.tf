@@ -29,7 +29,7 @@ resource "null_resource" "get_argocd_password" {
     command = <<-EOT
         echo "Waiting for ArgoCD secret to be created..."
         sleep 30 # Give Kubernetes a moment to create the secret
-        kubectl -n argocd get secret argcd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d > argocd-password.txt
+        kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d > argocd-password.txt
         echo "Password saved to argocd-password.txt"
     EOT
   }
@@ -42,6 +42,6 @@ resource "null_resource" "get_argocd_password" {
 
 # WHAT IF THE BELOW DOES NOT WORK.....??????
 # DO THIS ON YOUR CLI
-# 1. az aks update-kubeconfig --region eu-west-2 --name ken-eks-cluster
-# 2. kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'
+# 1. az aks get-credentials --resource-group ken-aks-rg --name ken-aks-cluster
+# 2. kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
 # 3. kubectl get secret -n argocd argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
