@@ -42,7 +42,7 @@ resource "azurerm_kubernetes_cluster" "this" {
     max_count               = var.az_enable_auto_scaling ? var.az_max_node_count: null
 
     upgrade_settings {
-        max_surge = "10%"
+        principal_id  = module.aks_cluster.kubelet_identity_object_id
     }
   }
 
