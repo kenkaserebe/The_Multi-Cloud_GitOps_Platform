@@ -6,7 +6,7 @@ metadata:
   name: hello-world-aws
   namespace: argocd
 spec:
-  project: kens-1st-apps
+  project: default
   source:
     repoURL: https://github.com/kenkaserebe/The_Multi-Cloud_GitOps_Platform.git
     targetRevision: HEAD
