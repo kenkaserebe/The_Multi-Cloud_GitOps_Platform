@@ -142,7 +142,7 @@ echo "ArgoCD deployed on EKS"
 # 8. DEPLOY ARGOCD ON AKS
 # -----------------------------------------------------------------------------------------
 echo "=== Deploying ArgoCD on AKS ==="
-az aks get-credentials --resources-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER_NAME" --overwrite-existing
+az aks get-credentials --resource-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER_NAME" --overwrite-existing
 
 (
     cd 3-of-5_argocd/azure
