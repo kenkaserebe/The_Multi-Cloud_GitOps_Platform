@@ -120,6 +120,8 @@ fi
 # 7. DEPLOY ARGOCD ON EKS
 # ----------------------------------------------------------------------------------------
 echo "=== Deploying ArgoCD on EKS ==="
+aws eks update-kubeconfig --region "$EKS_REGION" --name "$EKS_CLUSTER_NAME"
+
 (
     cd 3-of-5_argocd/aws
     cat > backend.tfvars <<EOF
@@ -140,6 +142,8 @@ echo "ArgoCD deployed on EKS"
 # 8. DEPLOY ARGOCD ON AKS
 # -----------------------------------------------------------------------------------------
 echo "=== Deploying ArgoCD on AKS ==="
+az aks get-credentials --resources-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER_NAME" --overwrite-existing
+
 (
     cd 3-of-5_argocd/azure
     cat > backend.tfvars <<EOF
