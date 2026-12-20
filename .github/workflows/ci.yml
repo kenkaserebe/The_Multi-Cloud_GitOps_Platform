@@ -1,21 +1,20 @@
 # multi-cloud-gitops-platform/hello-world-app/.github/workflows/ci.yml
 
-## THIS .GITHUB FOLDER SHOULD BE IN A SEPERATE REPOSITORY WITH THE DOCKER_IMAGE FOLDER
-## SO THAT AN UPDATE ON THE OTHER FOLDERS (1-4) DOESN'T RUN THE CI (GITHUB ACTIONS)
-
 name: Build and Deploy
 
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'docker_image/**'
   workflow_dispatch:
 
 env:
   AWS_REGION: eu-west-2       
-  ECR_REPOSITORY: ken-eks-cluster-app-repo            # Match your ECR repo name
-  ACR_REPOSITORY: hello-world                         # The repository name inside ACR
-  ACR_NAME: kenaksclusteracr                          # Your ACR login server prefix
-  GITOPS_REPO: kenkaserebe/hello-world-app          # GitOps repo (owner/name)
+  ECR_REPOSITORY: ken-eks-cluster-app-repo                          # Match your ECR repo name
+  ACR_REPOSITORY: hello-world                                       # The repository name inside ACR
+  ACR_NAME: kenaksclusteracr                                        # Your ACR login server prefix
+  GITOPS_REPO: kenkaserebe/The_Multi-Cloud_GitOps_Platform          # GitOps repo (owner/name)
 
 jobs:
   build-and-deploy:
@@ -90,7 +89,7 @@ jobs:
 
       - name: Update image tags in GitOps manifests
         run: |
-          cd gitops
+          cd gitops/4-of-5_hello-world-gitops
 
           # Configure remote URL with the token
           git remote set-url origin https://x-access-token:${{ secrets.GITOPS_REPO_PAT }}@github.com/${{ env.GITOPS_REPO }}.git
