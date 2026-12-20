@@ -31,3 +31,8 @@ output "managed_identity_principal_id" {
   description   = "Principal ID of the system-assigned managed identity"
   value         = azurerm_kubernetes_cluster.this.identity[0].principal_id
 }
+
+output "kubelet_identity_object_id" {
+  description   = "Object ID of the kubelet identity, used to pull images from ACR"
+  value         = azurerm_kubernetes_cluster.this.kubelet_identity[0].object_id
+}
