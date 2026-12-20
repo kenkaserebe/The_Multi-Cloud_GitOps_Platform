@@ -42,7 +42,7 @@ resource "azurerm_container_registry" "acr" {
 
 # Grant AKS managed identity AcrPull role on the ACR
 resource "azurerm_role_assignment" "aks_to_acr" {
-  principal_id          = module.aks_cluster.managed_identity_principal_id
+  principal_id          = module.aks_cluster.kubelet_identity_object_id
   role_definition_name  = "AcrPull"
   scope                 = azurerm_container_registry.acr.id
 }
