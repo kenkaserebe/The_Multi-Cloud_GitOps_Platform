@@ -6,14 +6,14 @@ metadata:
   name: hello-world-azure
   namespace: argocd
 spec:
-  project: kens_1st_apps
+  project: kens-1st-apps
   source:
     repoURL: https://github.com/kenkaserebe/The_Multi-Cloud_GitOps_Platform.git
     targetRevision: HEAD
     path: 4-of-5_hello-world-gitops/azure
   destination:
     server: https://kubernetes.default.svc
-    namespace: kens_1st_apps_ns
+    namespace: kens-1st-apps-ns
   syncPolicy:
     automated:
       prune: true    # Automatically delete resources removed from Git
